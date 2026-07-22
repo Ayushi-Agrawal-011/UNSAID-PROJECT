@@ -1,0 +1,368 @@
+/* .register-container{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f5f5f5;
+}
+
+
+.register-card{
+
+    width:350px;
+    padding:35px;
+    background:white;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+
+}
+
+
+.register-card h1{
+
+    text-align:center;
+    margin-bottom:10px;
+
+}
+
+
+.register-card p{
+
+    text-align:center;
+    color:gray;
+    margin-bottom:25px;
+
+}
+
+
+form{
+
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+
+}
+
+
+input{
+
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #ddd;
+    font-size:15px;
+
+}
+
+
+input:focus{
+
+    outline:none;
+    border-color:#6c63ff;
+
+}
+
+
+button{
+
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#6c63ff;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+
+}
+
+
+button:hover{
+
+    opacity:0.9;
+
+}
+
+
+.login-text{
+
+    margin-top:20px;
+    font-size:14px;
+
+} */
+ .register-page {
+    min-height: 100vh;
+    background: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Inter", Arial, sans-serif;
+}
+
+
+/* Main Card */
+
+.register-box {
+
+    width: 420px;
+
+    background: #ffffff;
+
+    padding: 40px;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.08);
+
+}
+
+
+
+/* Logo */
+
+.logo {
+
+    text-align: center;
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+    letter-spacing: 3px;
+
+    color: #4f46e5;
+
+    margin-bottom: 25px;
+
+}
+
+
+
+/* Heading */
+
+.register-box h1 {
+
+    text-align: center;
+
+    font-size: 26px;
+
+    font-weight: 700;
+
+    color: #111827;
+
+    margin-bottom: 10px;
+
+}
+
+
+
+/* Description */
+
+.description {
+
+    text-align: center;
+
+    color: #6b7280;
+
+    font-size: 14px;
+
+    margin-bottom: 30px;
+
+}
+
+
+
+/* Form */
+
+.register-box form {
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+
+/* Labels */
+
+.register-box label {
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+    color: #374151;
+
+    margin-bottom: 6px;
+
+}
+
+
+
+/* Inputs */
+
+.register-box input {
+
+    height: 45px;
+
+    padding: 0 14px;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+
+    margin-bottom: 18px;
+
+    transition: 0.2s;
+
+}
+
+
+
+.register-box input::placeholder {
+
+    color: #9ca3af;
+
+}
+
+
+
+.register-box input:focus {
+
+    outline: none;
+
+    border-color: #4f46e5;
+
+    box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+
+}
+
+
+
+/* Button */
+
+.register-box button {
+
+    height: 46px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #4f46e5;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    margin-top: 10px;
+
+    transition: 0.3s;
+
+}
+
+
+
+.register-box button:hover {
+
+    background: #4338ca;
+
+}
+
+
+
+/* Disabled button */
+
+.register-box button:disabled {
+
+    opacity: 0.7;
+
+    cursor: not-allowed;
+
+}
+
+
+
+/* Error Message */
+
+.error {
+
+    color: #dc2626;
+
+    background: #fee2e2;
+
+    padding: 10px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    margin-bottom: 10px;
+
+}
+
+
+
+/* Login Text */
+
+.login-text {
+
+    text-align: center;
+
+    margin-top: 25px;
+
+    font-size: 14px;
+
+    color: #6b7280;
+
+}
+
+
+
+.login-text span {
+
+    color: #4f46e5;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+
+.login-text span:hover {
+
+    text-decoration: underline;
+
+}
+
+
+
+/* Mobile Responsive */
+
+@media(max-width:500px){
+
+
+    .register-box{
+
+        width:90%;
+
+        padding:30px;
+
+    }
+
+
+    .register-box h1{
+
+        font-size:22px;
+
+    }
+
+}
