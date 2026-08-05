@@ -4,20 +4,25 @@ const router = express.Router();
 
 
 const {
-    createSession
-}=require("../controllers/SessionControllers");
+    createSession,joinSession
+} = require("../controllers/sessionControllers");
 
 
 const authMiddleware = require("../middleware/authMiddleware");
 
 
 
+// Create Session
 router.post(
     "/create",
     authMiddleware,
     createSession
 );
+router.post(
+    "/join",
+    authMiddleware,
+    joinSession
+);
 
 
-
-module.exports=router;
+module.exports = router;

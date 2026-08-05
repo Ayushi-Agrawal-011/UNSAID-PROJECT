@@ -1,16 +1,36 @@
-const mongoose=require('mongoose');
-const SessionSchema=new mongoose.Schema({
-      title:{
-        type:String,
+const mongoose = require("mongoose");
+
+const participantSchema = new mongoose.Schema({
+
+    user:{
+        type:mongoose.Schema.Types.ObjectId,
+        ref:"User",
         required:true
     },
 
+    hasSubmitted:{
+        type:Boolean,
+        default:false
+    }
+
+},{
+    _id:false
+});
+
+
+const sessionSchema = new mongoose.Schema({
+
+    title:{
+        type:String,
+        required:true,
+        trim:true
+    },
 
     description:{
         type:String,
-        default:""
+        required:true,
+        trim:true
     },
-
 
     createdBy:{
         type:mongoose.Schema.Types.ObjectId,
@@ -18,14 +38,15 @@ const SessionSchema=new mongoose.Schema({
         required:true
     },
 
+    inviteCode:{
+        type:String,
+        required:true,
+        unique:true
+    },
 
     participants:[
-        {
-            type:mongoose.Schema.Types.ObjectId,
-            ref:"User"
-        }
+        participantSchema
     ],
-
 
     status:{
         type:String,
@@ -39,6 +60,7 @@ const SessionSchema=new mongoose.Schema({
 
 },{
     timestamps:true
-})
-const SessionModel=new mongoose.model('Session',SessionSchema);
-module.exports=SessionModel
+});
+
+
+module.exports = mongoose.model("Session",sessionSchema);

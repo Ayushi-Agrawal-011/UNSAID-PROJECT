@@ -223,7 +223,7 @@ function Register(){
 
         try{
 
-            const response = await api.post("/register",formData);
+            const response = await api.post("/users/register",formData);
 
             alert(response.data.message);
 
