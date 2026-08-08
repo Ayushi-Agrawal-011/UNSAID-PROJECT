@@ -1,20 +1,43 @@
 const mongoose = require("mongoose");
-
 const participantSchema = new mongoose.Schema({
 
-    user:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"User",
-        required:true
+user:{
+    type:mongoose.Schema.Types.ObjectId,
+    ref:"Users",
+    required:true
+},
+
+hasSubmitted:{
+    type:Boolean,
+    default:false
+},
+
+perspective:{
+
+    story:{
+        type:String,
+        default:""
     },
 
-    hasSubmitted:{
-        type:Boolean,
-        default:false
+    feelings:{
+        type:String,
+        default:""
+    },
+
+    expectations:{
+        type:String,
+        default:""
+    },
+
+    additionalNotes:{
+        type:String,
+        default:""
     }
 
+}
+
 },{
-    _id:false
+_id:false
 });
 
 
@@ -34,7 +57,7 @@ const sessionSchema = new mongoose.Schema({
 
     createdBy:{
         type:mongoose.Schema.Types.ObjectId,
-        ref:"User",
+        ref:"Users",
         required:true
     },
 

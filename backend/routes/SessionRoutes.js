@@ -4,7 +4,7 @@ const router = express.Router();
 
 
 const {
-    createSession,joinSession
+    createSession,joinSession, submitPerspective,getMySessions, getSessionById
 } = require("../controllers/sessionControllers");
 
 
@@ -24,5 +24,23 @@ router.post(
     joinSession
 );
 
+router.post(
 
+    "/submit-perspective",
+
+    authMiddleware,
+
+    submitPerspective
+
+);
+router.get(
+    "/my-sessions",
+    authMiddleware,
+    getMySessions
+);
+router.get(
+    "/:sessionId",
+    authMiddleware,
+    getSessionById
+);
 module.exports = router;

@@ -142,16 +142,52 @@
 
 
 // export default Dashboard;
+
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import api from "../apis/axios";
 import "./Dashboard.css";
 
-
-function Dashboard(){
+function Dashboard() {
 
     const navigate = useNavigate();
 
+    const [sessions, setSessions] = useState([]);
+    const [loading, setLoading] = useState(true);
 
-    return(
+
+    useEffect(() => {
+
+        const fetchSessions = async () => {
+
+            try {
+
+                const response = await api.get(
+                    "/session/my-sessions"
+                );
+
+                setSessions(response.data.sessions);
+
+            }
+            catch (error) {
+
+                console.log(error.response);
+
+            }
+            finally {
+
+                setLoading(false);
+
+            }
+
+        };
+
+        fetchSessions();
+
+    }, []);
+
+
+    return (
 
         <div className="dashboard">
 
@@ -163,13 +199,21 @@ function Dashboard(){
 
                 <div>
 
-                    <button 
-                    className="logout">
+                    <button
+                        className="logout"
+                        onClick={() => {
+
+                            localStorage.removeItem("token");
+                            localStorage.removeItem("user");
+
+                            navigate("/login");
+
+                        }}
+                    >
                         Logout
                     </button>
 
                 </div>
-
 
             </nav>
 
@@ -193,23 +237,23 @@ function Dashboard(){
 
 
                     <button
-                    onClick={()=>
-                    navigate("/create-session")}
-                    className="primary-btn">
-
+                        onClick={() =>
+                            navigate("/create-session")
+                        }
+                        className="primary-btn"
+                    >
                         Create Session
-
                     </button>
 
 
 
                     <button
-                    onClick={()=>
-                    navigate("/join-session")}
-                    className="secondary-btn">
-
+                        onClick={() =>
+                            navigate("/join-session")
+                        }
+                        className="secondary-btn"
+                    >
                         Join Session
-
                     </button>
 
 
@@ -280,12 +324,72 @@ function Dashboard(){
                 </h2>
 
 
-                <div className="empty">
+                {loading ? (
 
-                    No sessions yet. Create your first session.
+                    <div className="empty">
 
-                </div>
+                        Loading sessions...
 
+                    </div>
+
+                ) : sessions.length === 0 ? (
+
+                    <div className="empty">
+
+                        No sessions yet. Create your first
+                        perspective exchange.
+
+                    </div>
+
+                ) : (
+
+                    <div className="session-list">
+
+                        {sessions.map((session) => (
+
+                            <div
+                                className="session-card"
+                                key={session._id}
+                            >
+
+                                <h3>
+                                    {session.title}
+                                </h3>
+
+
+                                <p>
+                                    {session.description}
+                                </p>
+
+
+                                <p>
+                                    Status: {session.status}
+                                </p>
+
+
+                                <p>
+                                    Participants:{" "}
+                                    {session.participants.length}
+                                </p>
+
+
+                                <button
+                                    onClick={() =>
+                                        navigate(
+                                            `/session/${session._id}`
+                                        )
+                                    }
+                                >
+                                    Open Session
+                                </button>
+
+                            </div>
+
+                        ))}
+
+                    </div>
+
+                )}
 
             </section>
 
@@ -296,5 +400,5 @@ function Dashboard(){
 
 }
 
-
 export default Dashboard;
+

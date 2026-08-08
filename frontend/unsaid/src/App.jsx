@@ -5,6 +5,8 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import CreateSession from "./pages/CreateSession";
 import JoinSession from "./pages/JoinSession";
+import PerspectiveForm from "./pages/PerspectiveForm";
+import SessionDetails from "./pages/SessionDetails";
 function App() {
   return (
     <Routes>
@@ -14,6 +16,10 @@ function App() {
 
       <Route path="/register" element={<Register />} />
       <Route path="/dashboard" element={<Dashboard/>}/>
+      <Route
+    path="/session/:sessionId"
+    element={<SessionDetails />}
+/>
       <Route 
 path="/join-session" 
 element={<JoinSession/>}
@@ -22,6 +28,7 @@ element={<JoinSession/>}
 path="/create-session" 
 element={<CreateSession/>}
 />
+<Route path="/session/:sessionId/perspective" element={<PerspectiveForm />} />
     </Routes>
   );
 }
