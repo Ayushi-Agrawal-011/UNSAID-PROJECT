@@ -1,4 +1,5 @@
 const Session = require("../models/Session");
+
 const User = require("../models/User");
 // generate invite code
 const generateCode = ()=>{
