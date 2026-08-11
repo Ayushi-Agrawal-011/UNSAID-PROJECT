@@ -12,8 +12,6 @@ function Chat() {
     const [loading, setLoading] = useState(true);
     const [sending, setSending] = useState(false);
 
-    const userId = localStorage.getItem("userId");
-
 
     const fetchMessages = async () => {
 
@@ -53,9 +51,11 @@ function Chat() {
 
         if (!text.trim()) return;
 
+
         try {
 
             setSending(true);
+
 
             const response = await api.post(
                 "/messages/send",
@@ -65,10 +65,15 @@ function Chat() {
                 }
             );
 
-            setMessages((prev) => [
-                ...prev,
+
+            setMessages((previous) => [
+
+                ...previous,
+
                 response.data.data
+
             ]);
+
 
             setText("");
 
@@ -94,129 +99,139 @@ function Chat() {
 
     return (
 
-        <div className="chat-page">
+        <div className="private-chat-page">
 
-            <div className="chat-container">
 
-                <div className="chat-header">
+            <div className="private-chat-header">
 
-                    <div>
-                        <h2>Conversation</h2>
+                <div>
 
-                        <p>
-                            Share your thoughts openly
-                        </p>
-                    </div>
-
-                    <span className="online-status">
-                        ● Active
+                    <span className="private-label">
+                        PRIVATE SPACE
                     </span>
 
-                </div>
+                    <h1>
+                        Your Perspective
+                    </h1>
 
-
-                <div className="messages-container">
-
-                    {loading ? (
-
-                        <p className="chat-placeholder">
-                            Loading conversation...
-                        </p>
-
-                    ) : messages.length === 0 ? (
-
-                        <div className="chat-placeholder">
-
-                            <h3>
-                                Start the conversation
-                            </h3>
-
-                            <p>
-                                Share what happened from your
-                                perspective.
-                            </p>
-
-                        </div>
-
-                    ) : (
-
-                        messages.map((message) => {
-
-                            const isMine =
-                                message.sender?._id === userId;
-
-                            return (
-
-                                <div
-                                    key={message._id}
-                                    className={
-                                        isMine
-                                            ? "message-row mine"
-                                            : "message-row other"
-                                    }
-                                >
-
-                                    <div className="message-bubble">
-
-                                        {!isMine && (
-                                            <span className="sender-name">
-                                                {message.sender?.name}
-                                            </span>
-                                        )}
-
-                                        <p>
-                                            {message.text}
-                                        </p>
-
-                                        <span className="message-time">
-                                            {new Date(
-                                                message.createdAt
-                                            ).toLocaleTimeString(
-                                                [],
-                                                {
-                                                    hour: "2-digit",
-                                                    minute: "2-digit"
-                                                }
-                                            )}
-                                        </span>
-
-                                    </div>
-
-                                </div>
-
-                            );
-
-                        })
-
-                    )}
+                    <p>
+                        Write freely. Your messages are
+                        private.
+                    </p>
 
                 </div>
 
-
-                <form
-                    className="message-form"
-                    onSubmit={handleSend}
-                >
-
-                    <input
-                        type="text"
-                        placeholder="Write a message..."
-                        value={text}
-                        onChange={(e) =>
-                            setText(e.target.value)
-                        }
-                    />
-
-                    <button
-                        type="submit"
-                        disabled={sending || !text.trim()}
-                    >
-                        {sending ? "..." : "Send"}
-                    </button>
-
-                </form>
+                <div className="privacy-badge">
+                    🔒 Private
+                </div>
 
             </div>
+
+
+
+            <div className="private-chat-body">
+
+
+                {loading ? (
+
+                    <div className="chat-empty">
+                        Loading...
+                    </div>
+
+                ) : messages.length === 0 ? (
+
+                    <div className="chat-empty">
+
+                        <div className="empty-icon">
+                            💭
+                        </div>
+
+                        <h2>
+                            Start sharing
+                        </h2>
+
+                        <p>
+                            Tell us what happened from
+                            your point of view.
+                        </p>
+
+                    </div>
+
+                ) : (
+
+                    <div className="message-list">
+
+                        {messages.map((message) => (
+
+                            <div
+                                className="my-message"
+                                key={message._id}
+                            >
+
+                                <p>
+                                    {message.text}
+                                </p>
+
+                                <span>
+
+                                    {new Date(
+                                        message.createdAt
+                                    ).toLocaleTimeString(
+                                        [],
+                                        {
+                                            hour: "2-digit",
+                                            minute: "2-digit"
+                                        }
+                                    )}
+
+                                </span>
+
+                            </div>
+
+                        ))}
+
+                    </div>
+
+                )}
+
+            </div>
+
+
+
+            <form
+                className="private-message-form"
+                onSubmit={handleSend}
+            >
+
+                <input
+
+                    type="text"
+
+                    value={text}
+
+                    onChange={(e) =>
+                        setText(e.target.value)
+                    }
+
+                    placeholder="Share what you're thinking..."
+
+                />
+
+
+                <button
+                    type="submit"
+                    disabled={
+                        sending ||
+                        !text.trim()
+                    }
+                >
+
+                    {sending ? "Sending..." : "Send"}
+
+                </button>
+
+            </form>
+
 
         </div>
 

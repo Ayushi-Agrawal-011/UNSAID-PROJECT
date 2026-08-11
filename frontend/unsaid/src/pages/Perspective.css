@@ -1,0 +1,114 @@
+.perspective-page {
+    min-height: 100vh;
+    background: #f7f8fc;
+    padding: 50px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.perspective-card {
+    width: 100%;
+    max-width: 780px;
+    background: white;
+    padding: 45px;
+    border-radius: 24px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.07);
+}
+
+.perspective-heading {
+    margin-bottom: 35px;
+}
+
+.perspective-heading span {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #6366f1;
+}
+
+.perspective-heading h1 {
+    margin: 10px 0;
+    font-size: 32px;
+    color: #171923;
+}
+
+.perspective-heading p {
+    max-width: 650px;
+    color: #6b7280;
+    line-height: 1.6;
+}
+
+.perspective-field {
+    margin-bottom: 24px;
+}
+
+.perspective-field label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #374151;
+}
+
+.perspective-field textarea {
+    width: 100%;
+    min-height: 115px;
+    padding: 14px 16px;
+    box-sizing: border-box;
+
+    border: 1px solid #d9dce5;
+    border-radius: 13px;
+
+    resize: vertical;
+    outline: none;
+
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.perspective-field textarea:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.08);
+}
+
+.perspective-card button {
+    width: 100%;
+    padding: 15px;
+
+    border: none;
+    border-radius: 13px;
+
+    background: #4f46e5;
+    color: white;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.perspective-card button:hover {
+    background: #4338ca;
+}
+
+.perspective-card button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+
+    .perspective-page {
+        padding: 25px 12px;
+    }
+
+    .perspective-card {
+        padding: 25px 20px;
+        border-radius: 18px;
+    }
+
+    .perspective-heading h1 {
+        font-size: 26px;
+    }
+}

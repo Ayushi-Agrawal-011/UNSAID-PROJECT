@@ -7,6 +7,7 @@ import CreateSession from "./pages/CreateSession";
 import JoinSession from "./pages/JoinSession";
 import PerspectiveForm from "./pages/PerspectiveForm";
 import SessionDetails from "./pages/SessionDetails";
+import Perspective from "./pages/Perspective";
 import Chat from "./pages/Chat";
 function App() {
   return (
@@ -33,6 +34,10 @@ element={<CreateSession/>}
 <Route
     path="/session/:sessionId/chat"
     element={<Chat />}
+/>
+<Route
+    path="/session/:sessionId/perspective"
+    element={<Perspective />}
 />
     </Routes>
   );

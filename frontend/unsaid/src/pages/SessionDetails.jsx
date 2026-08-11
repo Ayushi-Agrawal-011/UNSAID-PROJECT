@@ -144,6 +144,16 @@ function SessionDetails() {
                 Share My Perspective
             </button>
 
+    <button
+        className="secondary-btn"
+        onClick={() =>
+            navigate(
+                `/session/${sessionId}/chat`
+            )
+        }
+    >
+        💬 Conversation
+    </button>
         </div>
 
     );
