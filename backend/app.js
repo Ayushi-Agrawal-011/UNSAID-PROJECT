@@ -25,6 +25,9 @@ app.use(express.urlencoded({extended:true}))
 app.get("/", (req, res) => {
     res.send("UNSAID Backend Running");
 });
-app.use(perspectiveRoutes)
 
+app.use(
+    "/api/perspective",
+    perspectiveRoutes
+);
 module.exports=app;

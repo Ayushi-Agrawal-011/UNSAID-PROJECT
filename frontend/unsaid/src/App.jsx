@@ -9,6 +9,7 @@ import PerspectiveForm from "./pages/PerspectiveForm";
 import SessionDetails from "./pages/SessionDetails";
 import Perspective from "./pages/Perspective";
 import Chat from "./pages/Chat";
+import Understanding from "./pages/Understanding";
 function App() {
   return (
     <Routes>
@@ -30,16 +31,26 @@ element={<JoinSession/>}
 path="/create-session" 
 element={<CreateSession/>}
 />
-<Route path="/session/:sessionId/perspective" element={<PerspectiveForm />} />
+
 <Route
     path="/session/:sessionId/chat"
     element={<Chat />}
 />
 <Route
     path="/session/:sessionId/perspective"
+    element={<PerspectiveForm />}
+/>
+<Route
+    path="/session/:sessionId/perspective/saved"
     element={<Perspective />}
 />
+
+<Route
+    path="/session/:sessionId/understanding"
+    element={<Understanding />}
+/>
     </Routes>
+    
   );
 }
 

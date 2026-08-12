@@ -1,0 +1,71 @@
+.understanding-page {
+    min-height: 100vh;
+    padding: 60px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: #f7f8fc;
+}
+
+.understanding-card {
+    width: 100%;
+    max-width: 850px;
+    background: white;
+    padding: 45px;
+    border-radius: 20px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+.ai-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #6c63ff;
+}
+
+.understanding-card h1 {
+    margin: 12px 0;
+    font-size: 32px;
+}
+
+.understanding-intro {
+    color: #666;
+    line-height: 1.7;
+}
+
+.analysis-box {
+    margin: 30px 0;
+    padding: 25px;
+    background: #f8f7ff;
+    border-radius: 14px;
+    line-height: 1.8;
+}
+
+.analysis-box p {
+    margin: 12px 0;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 12px 22px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.primary-btn {
+    background: #6c63ff;
+    color: white;
+}
+
+.secondary-btn {
+    margin-left: 10px;
+    background: #eeeeee;
+    color: #333;
+}
+
+.primary-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

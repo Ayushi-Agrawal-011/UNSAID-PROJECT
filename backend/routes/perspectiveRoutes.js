@@ -5,7 +5,8 @@ const router = express.Router();
 const {
     submitPerspective,
     getMyPerspective,
-    updatePerspective
+    updatePerspective,
+    analyzePerspective
 } = require("../controllers/perspectiveController");
 
 const authMiddleware = require("../middleware/authMiddleware");
@@ -29,5 +30,9 @@ router.put(
     updatePerspective
 );
 
-
+router.post(
+    "/analyze/:sessionId",
+    authMiddleware,
+    analyzePerspective
+);
 module.exports = router;
